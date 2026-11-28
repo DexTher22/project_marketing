@@ -1,0 +1,5 @@
+DONE: Migrációk befejezése (tesztelve; az új migrációk a fejlesztői adatbázison még futtatandók)
+DONE: User model elkészítése
+DONE: user route get - GET /api/users, csak aktív admin számára
+DONE: user service
+DONE: user controller
