@@ -1,4 +1,5 @@
 @import 'bootstrap';
+@import './app/landing/landing.component.css';
 
 :root {
   --pm-canvas: #f4f5ef;

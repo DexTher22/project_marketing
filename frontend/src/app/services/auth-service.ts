@@ -1,27 +1,40 @@
-import { HttpClient } from '@angular/common/http';
-import { inject, Injectable, signal } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Router } from '@angular/router';
+import { Observable, of, throwError } from 'rxjs';
+
+interface LoginResponse {
+  data: { isAdmin: 0 | 1 };
+}
+
+// Ideiglenes demófiókok a backend bekötéséig.
+const accounts = [
+  { name: 'user', password: 'User1234', isAdmin: 0 },
+  { name: 'admin', password: 'Admin1234', isAdmin: 1 },
+] as const;
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-    http = inject(HttpClient)
-    router = inject(Router)
+  private readonly router = inject(Router);
 
-    private _isAuthenticated = signal<boolean>(!!localStorage.getItem('token'))
-    readonly isAuthentiaced = this._isAuthenticated.asReadonly()
-    
-    login(user: any) {
-        const url = 'http://localhost:8000/api/login'
-        return this.http.post(url, user)
-    }
+  get role() {
+    return sessionStorage.getItem('pm.demoRole');
+  }
 
-    loginSuccess() {
-        this._isAuthenticated.set(true)
-    }
+  login(name: string, password: string): Observable<LoginResponse> {
+    const account = accounts.find(a => a.name === name && a.password === password);
+    if (!account) return throwError(() => new Error('Hibás belépési adatok'));
 
-    logout() {
-        localStorage.removeItem('token')
-        this._isAuthenticated.set(false)
-        this.router.navigate(['login'])
-    }
+    return of({ data: { isAdmin: account.isAdmin } });
+  }
+
+  loginSuccess(data: LoginResponse['data']) {
+    const role = data.isAdmin === 1 ? 'admin' : 'user';
+    sessionStorage.setItem('pm.demoRole', role);
+    return role;
+  }
+
+  logout() {
+    sessionStorage.removeItem('pm.demoRole');
+    this.router.navigateByUrl('/login');
+  }
 }

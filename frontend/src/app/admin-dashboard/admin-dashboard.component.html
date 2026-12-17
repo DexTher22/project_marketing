@@ -1,0 +1,50 @@
+<div class="pm-page dashboard-page">
+  <div class="pm-shell">
+    <header class="pm-header dashboard-header">
+      <div class="pm-brand">
+        <img class="pm-mark" src="/project-marketing-icon.svg" alt="">
+        Project Marketing
+      </div>
+      <button class="btn btn-outline-light btn-sm" type="button" (click)="auth.logout()">
+        Kijelentkezés
+      </button>
+    </header>
+
+    <main>
+      <h1>Adminisztráció</h1>
+      <p>Demó nézet. A szerkesztés és a törlés még nem érhető el.</p>
+
+      @for (section of sections; track section.title) {
+        <section>
+          <h2>{{ section.title }} <span>{{ section.rows.length }}</span></h2>
+          <div class="table-responsive">
+            <table [attr.aria-label]="section.title">
+              <thead>
+                <tr>
+                  @for (column of section.columns; track column) {
+                    <th scope="col">{{ column }}</th>
+                  }
+                  <th scope="col">Állapot</th>
+                  <th scope="col">Műveletek</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (row of section.rows; track row.name) {
+                  <tr>
+                    <th scope="row">{{ row.name }}</th>
+                    <td>{{ row.detail }}</td>
+                    <td><span [class.pending]="row.status !== 'Aktív'">{{ row.status }}</span></td>
+                    <td>
+                      <button type="button" disabled>Szerkesztés</button>
+                      <button type="button" disabled>Törlés</button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      }
+    </main>
+  </div>
+</div>

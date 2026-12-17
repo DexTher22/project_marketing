@@ -1,16 +1,19 @@
-<nav class="container navbar nav-underline mt-3" aria-label="Nyilvános navigáció">
-  <ul class="navbar-nav ms-auto flex-row flex-wrap gap-3">
+<nav class="container-fluid navbar nav-underline mt-3 px-3 px-md-4 landing-navbar" aria-label="Nyilvános navigáció">
+  <ul class="navbar-nav flex-row flex-wrap gap-3 landing-main-nav">
     <li class="nav-item">
-      <a class="nav-link" routerLink="/login">Bejelentkezés</a>
+      <a class="nav-link" routerLink="/price">Árak</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link" routerLink="/register">Regisztráció</a>
+      <a class="nav-link" routerLink="/about">Kapcsolat</a>
+    </li>
+  </ul>
+
+  <ul class="navbar-nav flex-row flex-wrap gap-3 landing-auth-nav">
+    <li class="nav-item">
+      <a class="btn landing-auth-button landing-auth-button-login" routerLink="/login">Bejelentkezés</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link" routerLink="/profile">Profil teszt</a>
-    </li>
-    <li class="nav-item">
-      <a class="nav-link" routerLink="/home">Főoldal minta</a>
+      <a class="btn landing-auth-button landing-auth-button-register" routerLink="/register">Regisztráció</a>
     </li>
   </ul>
 </nav>

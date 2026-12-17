@@ -36,7 +36,7 @@ describe('RegisterComponent', () => {
 
   it('lets the user select a role with the role buttons', () => {
     const buttons: HTMLButtonElement[] = Array.from(
-      fixture.nativeElement.querySelectorAll('.role-option')
+      fixture.nativeElement.querySelectorAll('.register-role-option')
     );
 
     buttons[0].click();
@@ -56,9 +56,9 @@ describe('RegisterComponent', () => {
 
   it('lets the user reveal and hide both password fields', () => {
     const nativeElement = fixture.nativeElement as HTMLElement;
-    const password = nativeElement.querySelector<HTMLInputElement>('#password')!;
-    const passwordConfirm = nativeElement.querySelector<HTMLInputElement>('#password_confirm')!;
-    const toggles = nativeElement.querySelectorAll<HTMLButtonElement>('.password-toggle');
+    const password = nativeElement.querySelector<HTMLInputElement>('#register-password')!;
+    const passwordConfirm = nativeElement.querySelector<HTMLInputElement>('#register-password-confirm')!;
+    const toggles = nativeElement.querySelectorAll<HTMLButtonElement>('.register-password-toggle');
 
     expect(password.type).toBe('password');
     expect(passwordConfirm.type).toBe('password');

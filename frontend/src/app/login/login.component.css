@@ -18,6 +18,11 @@
 
 .pm-brand {
   color: #fff;
+  text-decoration: none;
+}
+
+.pm-page .pm-header {
+  justify-content: center;
 }
 
 .pm-page .pm-link {

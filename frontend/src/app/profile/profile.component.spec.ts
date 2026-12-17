@@ -23,6 +23,22 @@ describe('ProfileComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should provide navigation to the workspace pages', () => {
+    const links = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLAnchorElement>('.profile-nav a')
+    );
+
+    expect(links.map((link) => link.textContent?.trim())).toEqual([
+      'Főoldal',
+      'Projektek',
+      'Hirdetések',
+      'Meghívások',
+      'Üzenetek',
+      'Adatlap',
+      'Kijelentkezés',
+    ]);
+  });
+
   it('should display and update the profile details', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     compiled.querySelector<HTMLButtonElement>('.profile-button-primary')?.click();

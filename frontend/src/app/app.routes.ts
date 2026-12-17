@@ -3,6 +3,8 @@ import { DashboardComponent } from './dashboard/dashboard.component';
 import { HomeComponent } from './dashboard/home/home.component';
 import { LandingComponent } from './landing/landing.component';
 import { LoginComponent } from './login/login.component';
+import { AboutComponent } from './landing/about-component/about-component'; 
+import { PriceComponent } from './landing/price-component/price-component';
 import { ProfileComponent } from './profile/profile.component';
 import { RegisterComponent } from './register/register.component';
 import { ActiveProjectsComponent } from './dashboard/widgets/active-projects/active-projects.component';
@@ -15,6 +17,8 @@ export const routes: Routes = [
   { path: 'register', component: RegisterComponent, title: 'Regisztráció | Project Marketing' },
   { path: 'login', component: LoginComponent, title: 'Bejelentkezés | Project Marketing' },
   { path: 'profile', component: ProfileComponent, title: 'Profil | Project Marketing' },
+  { path: 'about', component: AboutComponent, title: 'Rólunk | Project Marketing' },
+  { path: 'price', component: PriceComponent, title: 'Árak | Project Marketing' },
   {
     path: 'home',
     component: DashboardComponent,

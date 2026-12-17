@@ -1,11 +1,24 @@
 <div class="pm-page profile-page">
   <div class="pm-shell">
     <header class="pm-header">
-      <a class="pm-brand text-decoration-none" routerLink="/">
+      <a class="pm-brand text-decoration-none" routerLink="/home">
         <img class="pm-mark" src="/project-marketing-icon.svg" alt="" aria-hidden="true">
         Project Marketing
       </a>
-      <a class="pm-link" routerLink="/">Kezdőlap</a>
+      <nav aria-label="Munkaterület">
+        <ul class="profile-nav">
+          <li>
+            <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+              ariaCurrentWhenActive="page">Főoldal</a>
+          </li>
+          <li><a routerLink="/home/projects" routerLinkActive="active" ariaCurrentWhenActive="page">Projektek</a></li>
+          <li><a routerLink="/home/listings" routerLinkActive="active" ariaCurrentWhenActive="page">Hirdetések</a></li>
+          <li><a routerLink="/home/invitations" routerLinkActive="active" ariaCurrentWhenActive="page">Meghívások</a></li>
+          <li><a routerLink="/home/messages" routerLinkActive="active" ariaCurrentWhenActive="page">Üzenetek</a></li>
+          <li><a routerLink="/profile" routerLinkActive="active" ariaCurrentWhenActive="page">Adatlap</a></li>
+          <li class="profile-nav-exit"><a routerLink="/login">Kijelentkezés</a></li>
+        </ul>
+      </nav>
     </header>
 
     <main class="profile-content" aria-labelledby="profile-heading">

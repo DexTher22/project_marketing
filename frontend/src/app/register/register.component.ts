@@ -27,17 +27,67 @@ export class RegisterComponent {
     privacyAccepted: this.builder.nonNullable.control(false, Validators.requiredTrue),
   });
 
-  onSubmit(){
-    if (this.registerForm.invalid) {
-      this.registerForm.markAllAsTouched();
+  protected get email() {
+    return this.registerForm.controls.email;
+  }
+
+  protected get password() {
+    return this.registerForm.controls.password;
+  }
+
+  protected get passwordConfirm() {
+    return this.registerForm.controls.password_confirm;
+  }
+
+  protected get emailInvalid(): boolean {
+    return this.email.touched && this.email.invalid;
+  }
+
+  protected get passwordInvalid(): boolean {
+    return this.password.touched && this.password.invalid;
+  }
+
+  protected get passwordConfirmInvalid(): boolean {
+    return this.passwordConfirm.touched && (this.passwordConfirm.invalid || !this.passwordMatch());
+  }
+
+  protected get roleInvalid(): boolean {
+    return this.registerForm.controls.role.touched && this.registerForm.controls.role.invalid;
+  }
+
+  protected get privacyInvalid(): boolean {
+    return this.registerForm.controls.privacyAccepted.touched && this.registerForm.controls.privacyAccepted.invalid;
+  }
+
+  protected onSubmit(
+    roleOptions: HTMLDivElement,
+    emailInput: HTMLInputElement,
+    passwordInput: HTMLInputElement,
+    passwordConfirmInput: HTMLInputElement,
+    privacyInput: HTMLInputElement,
+  ): void {
+    this.registerForm.markAllAsTouched();
+
+    if (this.registerForm.invalid || !this.passwordMatch()) {
+      if (this.registerForm.controls.role.invalid) {
+        roleOptions.focus();
+      } else if (this.email.invalid) {
+        emailInput.focus();
+      } else if (this.password.invalid) {
+        passwordInput.focus();
+      } else if (this.passwordConfirmInvalid) {
+        passwordConfirmInput.focus();
+      } else {
+        privacyInput.focus();
+      }
+
       return;
     }
 
     console.log(this.registerForm.value);
   }
 
-  passwordMatch(){
-    return this.registerForm.get('password')?.value === this.registerForm.get('password_confirm')?.value
+  protected passwordMatch(): boolean {
+    return this.password.value === this.passwordConfirm.value;
   }
-
 }
