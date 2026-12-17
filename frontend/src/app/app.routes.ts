@@ -1,4 +1,7 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { AuthService } from './services/auth-service';
+import { AdminDashboardComponent } from './admin-dashboard/admin-dashboard.component';
+import { Router, Routes } from '@angular/router';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { HomeComponent } from './dashboard/home/home.component';
 import { LandingComponent } from './landing/landing.component';
@@ -14,6 +17,15 @@ export const routes: Routes = [
   { path: '', component: LandingComponent, title: 'Project Marketing' },
   { path: 'register', component: RegisterComponent, title: 'Regisztráció | Project Marketing' },
   { path: 'login', component: LoginComponent, title: 'Bejelentkezés | Project Marketing' },
+  {
+    path: 'admin-dashboard',
+    component: AdminDashboardComponent,
+    title: 'Adminisztráció | Project Marketing',
+    canActivate: [() => {
+      const role = inject(AuthService).role;
+      return role === 'admin' || inject(Router).parseUrl(role === 'user' ? '/home' : '/login');
+    }],
+  },
   { path: 'profile', component: ProfileComponent, title: 'Profil | Project Marketing' },
   {
     path: 'home',

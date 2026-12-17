@@ -12,23 +12,23 @@
       <p class="pm-kicker">Fiók</p>
       <h1 id="login-heading">Bejelentkezés</h1>
 
-      <form [formGroup]="loginForm" (ngSubmit)="onSubmit(emailInput, passwordInput)">
+      <form (input)="loginFailed = false" [formGroup]="loginForm" (ngSubmit)="onSubmit(usernameInput, passwordInput)">
         <div class="login-field">
-          <label for="login-email">E-mail-cím</label>
+          <label for="login-username">Felhasználónév</label>
           <input
-            #emailInput
-            id="login-email"
-            name="email"
-            type="email"
-            placeholder="pelda@example.com"
-            formControlName="email"
+            #usernameInput
+            id="login-username"
+            name="username"
+            type="text"
+            autocomplete="username"
+            formControlName="username"
             required
-            [attr.aria-invalid]="emailInvalid ? 'true' : null"
-            [attr.aria-describedby]="emailInvalid ? 'login-email-error' : null"
+            [attr.aria-invalid]="usernameInvalid ? 'true' : null"
+            [attr.aria-describedby]="usernameInvalid ? 'login-username-error' : null"
           />
-          @if (emailInvalid) {
-            <p class="field-error" id="login-email-error">
-              {{ email.hasError('required') ? 'Add meg az e-mail-címed.' : 'Adj meg érvényes e-mail-címet.' }}
+          @if (usernameInvalid) {
+            <p class="field-error" id="login-username-error">
+              Add meg a felhasználónevedet.
             </p>
           }
         </div>
@@ -40,6 +40,7 @@
               #passwordInput
               id="login-password"
               name="password"
+              autocomplete="current-password"
               [type]="passwordVisible ? 'text' : 'password'"
               formControlName="password"
               required
@@ -63,8 +64,8 @@
 
         <button class="login-submit" type="submit">Bejelentkezés</button>
         <div role="status">
-          @if (formChecked && loginForm.valid) {
-            <p class="login-feedback">Az űrlap ellenőrzése sikerült.</p>
+          @if (loginFailed) {
+            <p class="field-error mt-2">Hibás felhasználónév vagy jelszó.</p>
           }
         </div>
       </form>

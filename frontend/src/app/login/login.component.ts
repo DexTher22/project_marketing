@@ -15,47 +15,39 @@ export class LoginComponent {
   router = inject(Router)
 
   loginForm = this.builder.nonNullable.group({
-    email: ['', [Validators.required, Validators.email]],
+    username: ['', Validators.required],
     password: ['', Validators.required],
   })
-  protected readonly email = this.loginForm.controls.email;
+  protected readonly username = this.loginForm.controls.username;
   protected readonly password = this.loginForm.controls.password;
   protected passwordVisible = false;
-  protected formChecked = false;
+  protected loginFailed = false;
 
-  protected get emailInvalid(): boolean {
-    return this.email.touched && this.email.invalid;
+  protected get usernameInvalid(): boolean {
+    return this.username.touched && this.username.invalid;
   }
 
   protected get passwordInvalid(): boolean {
     return this.password.touched && this.password.invalid;
   }
 
-  protected onSubmit(emailInput: HTMLInputElement, passwordInput: HTMLInputElement): void {
+  protected onSubmit(usernameInput: HTMLInputElement, passwordInput: HTMLInputElement): void {
     this.loginForm.markAllAsTouched();
-    this.formChecked = this.loginForm.valid;
-    if (!this.formChecked) {
-      const firstInvalidInput = this.email.invalid ? emailInput : passwordInput;
+    this.loginFailed = false;
+    if (this.loginForm.invalid) {
+      const firstInvalidInput = this.username.invalid ? usernameInput : passwordInput;
       firstInvalidInput.focus();
       return;
     }
-    this.login();
-  }
 
-  login() {
-    console.log("Belépés...")
-    console.log(this.loginForm.value)
-
-    this.auth.login({ name: this.email.value, password: this.password.value }).subscribe({
-      next: (res: any) => {
-        console.log(res)
-        localStorage.setItem("token", res.data.token)
-        this.auth.loginSuccess()
-        this.router.navigate(['home'])
+    this.auth.login(this.username.value.trim(), this.password.value).subscribe({
+      next: (res) => {
+        const role = this.auth.loginSuccess(res.data);
+        this.router.navigateByUrl(role === 'admin' ? '/admin-dashboard' : '/home');
       },
-      error: (err) => {
-        console.error(err)
-      }
-    })
+      error: () => {
+        this.loginFailed = true;
+      },
+    });
   }
 }

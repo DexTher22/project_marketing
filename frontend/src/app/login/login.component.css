@@ -149,12 +149,6 @@
   transform: translateY(1px);
 }
 
-.login-feedback {
-  margin: 0.75rem 0 0;
-  color: #9dc9ff;
-  font-size: 0.875rem;
-}
-
 .register-link {
   margin: 1.25rem 0 0;
   color: #aeb7c8;
