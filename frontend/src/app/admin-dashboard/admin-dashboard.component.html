@@ -12,8 +12,6 @@
 
     <main>
       <h1>Adminisztráció</h1>
-      <p>Demó nézet. A szerkesztés és a törlés még nem érhető el.</p>
-
       @for (section of sections; track section.title) {
         <section>
           <h2>{{ section.title }} <span>{{ section.rows.length }}</span></h2>
@@ -29,9 +27,9 @@
                 </tr>
               </thead>
               <tbody>
-                @for (row of section.rows; track row.name) {
+                @for (row of section.rows; track row.email) {
                   <tr>
-                    <th scope="row">{{ row.name }}</th>
+                    <th scope="row">{{ row.email }}</th>
                     <td>{{ row.detail }}</td>
                     <td><span [class.pending]="row.status !== 'Aktív'">{{ row.status }}</span></td>
                     <td>

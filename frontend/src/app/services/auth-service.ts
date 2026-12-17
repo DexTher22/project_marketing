@@ -8,8 +8,8 @@ interface LoginResponse {
 
 // Ideiglenes demófiókok a backend bekötéséig.
 const accounts = [
-  { name: 'user', password: 'User1234', isAdmin: 0 },
-  { name: 'admin', password: 'Admin1234', isAdmin: 1 },
+  { email: 'user@test.lan', password: 'User1234', isAdmin: 0 },
+  { email: 'admin@test.lan', password: 'Admin1234', isAdmin: 1 },
 ] as const;
 
 @Injectable({ providedIn: 'root' })
@@ -20,8 +20,8 @@ export class AuthService {
     return sessionStorage.getItem('pm.demoRole');
   }
 
-  login(name: string, password: string): Observable<LoginResponse> {
-    const account = accounts.find(a => a.name === name && a.password === password);
+  login(email: string, password: string): Observable<LoginResponse> {
+    const account = accounts.find(a => a.email === email && a.password === password);
     if (!account) return throwError(() => new Error('Hibás belépési adatok'));
 
     return of({ data: { isAdmin: account.isAdmin } });

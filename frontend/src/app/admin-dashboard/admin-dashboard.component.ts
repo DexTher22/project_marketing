@@ -13,17 +13,17 @@ export class AdminDashboardComponent {
       title: 'Hirdetések',
       columns: ['Hirdetés címe', 'Helyszín'],
       rows: [
-        { name: 'Rövid termékvideó', detail: 'Budapest', status: 'Ellenőrzésre vár' },
-        { name: 'Eseményfotózás', detail: 'Debrecen', status: 'Aktív' },
-        { name: 'Közösségi média kampány', detail: 'Szeged', status: 'Aktív' },
+        { email: 'Rövid termékvideó', detail: 'Budapest', status: 'Ellenőrzésre vár' },
+        { email: 'Eseményfotózás', detail: 'Debrecen', status: 'Aktív' },
+        { email: 'Közösségi média kampány', detail: 'Szeged', status: 'Aktív' },
       ],
     },
     {
       title: 'Felhasználók',
-      columns: ['Felhasználónév', 'Szerepkör'],
+      columns: ['E-mail cím', 'Szerepkör'],
       rows: [
-        { name: 'user', detail: 'Felhasználó', status: 'Aktív' },
-        { name: 'admin', detail: 'Adminisztrátor', status: 'Aktív' },
+        { email: 'user@test.lan', detail: 'Felhasználó', status: 'Aktív' },
+        { email: 'admin@test.lan', detail: 'Adminisztrátor', status: 'Aktív' },
       ],
     },
   ];
